@@ -1,0 +1,111 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/intelFPGA/20.1
+vfir4_proposed
+Z0 DXx6 sv_std 3 std 0 22 VYECXdT12H8WgbUP_5Y6:3
+Z1 !s110 1797126417
+!i10b 1
+!s100 UJCIZB1n?9SUPC^Fm8PRz2
+Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
+I1ScCMHYmEEWRUjGaWWIAZ1
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+S1
+Z4 dC:/Users/jeffl/ucsd/ece/fir-filter-rtl/simulation
+Z5 w1797042097
+8C:/Users/jeffl/ucsd/ece/fir-filter-rtl/src/fir4_proposed.sv
+FC:/Users/jeffl/ucsd/ece/fir-filter-rtl/src/fir4_proposed.sv
+!i122 6
+L0 14 92
+Z6 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z7 !s108 1797126417.000000
+!s107 C:/Users/jeffl/ucsd/ece/fir-filter-rtl/src/fir4_proposed.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/jeffl/ucsd/ece/fir-filter-rtl/src/fir4_proposed.sv|
+!i113 1
+Z8 o-work work -sv
+Z9 tCvgOpt 0
+vfir4rca_u
+R0
+R1
+!i10b 1
+!s100 5SmO4jo;S<YEET3NP6z2M2
+R2
+IBi_]hQTZ7?ngEUc^omPB^3
+R3
+S1
+R4
+Z10 w1797084381
+8C:/Users/jeffl/ucsd/ece/fir-filter-rtl/src/fir4rca_u.sv
+FC:/Users/jeffl/ucsd/ece/fir-filter-rtl/src/fir4rca_u.sv
+!i122 7
+L0 5 48
+R6
+r1
+!s85 0
+31
+R7
+!s107 C:/Users/jeffl/ucsd/ece/fir-filter-rtl/src/fir4rca_u.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/jeffl/ucsd/ece/fir-filter-rtl/src/fir4rca_u.sv|
+!i113 1
+R8
+R9
+vproject_tb2_u
+R0
+R1
+!i10b 1
+!s100 LA<;c>JNbZ;MgL^<keAmU3
+R2
+I5[C8N:HJ?JlT[0f7RW49>0
+R3
+S1
+R4
+R10
+8C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/project_tb2_u.sv
+FC:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/project_tb2_u.sv
+!i122 5
+L0 4 53
+R6
+r1
+!s85 0
+31
+R7
+!s107 C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/project_tb2_u.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/project_tb2_u.sv|
+!i113 1
+R8
+R9
+vtb_fir4_proposed
+R0
+R1
+!i10b 1
+!s100 EJ>70c=O^9H4`ghQ5cLFN0
+R2
+IBRZS6hAUaW`@JQnIVC7KX1
+R3
+S1
+R4
+R5
+8C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/tb_fir4_proposed.sv
+FC:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/tb_fir4_proposed.sv
+!i122 8
+L0 4 62
+R6
+r1
+!s85 0
+31
+R7
+!s107 C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/tb_fir4_proposed.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/tb_fir4_proposed.sv|
+!i113 1
+R8
+R9
