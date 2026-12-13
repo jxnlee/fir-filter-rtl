@@ -42,7 +42,9 @@ Starter TB `project_tb2_u` with DUT = transposed: `dif1` stays **0**. Self-check
 
 ![ModelSim waveform — transposed on starter TB](report_figs/modelsim_transposed_wave.png)
 
-![ModelSim PASS — 5047 cycles, 0 mismatches](report_figs/sim_pass_modelsim.png)
+![Starter TB project_tb2_u + fir4_transposed — diff all 0](report_figs/starter_tb_transposed.png)
+
+![Self-check TB PASS — 5047 cycles, 0 mismatches](report_figs/sim_pass_modelsim.png)
 
 ### DC timing (0.5 ns) — MET
 
