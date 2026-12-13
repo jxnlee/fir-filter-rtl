@@ -34,7 +34,7 @@ After reset everything is 0, so the output matches the reference cycle-by-cycle.
 
 ### Code ->
 
-![fir4_transposed.sv](report_figs/code_transposed.png)
+![fir4_transposed.sv](report_figs/code_transposed_editor.png)
 
 ### Simulation (ModelSim)
 
