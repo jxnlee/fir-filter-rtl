@@ -44,3 +44,19 @@ Timing **MET** (slack 0.00). Full paths: `dc_transposed/log/fir4_transposed_timi
 
 ![Comparison table](report_figs/pdf/comparison_table.png)
 
+
+## Why transposed
+
+CSA+prefix improved area/power but missed 0.5 ns. Transposed met slack and improved PPA → single proposed design.
+
+## Pointers (ieng6 server)
+
+Graders: please use these **server** paths (not required to use GitHub).
+
+- Proposed SV: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_transposed/rtl/fir4_transposed.sv`
+- Proposed reports: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_transposed/log/` (`fir4_transposed_{timing,power,qor,area}.rpt`)
+- Proposed netlist: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_transposed/fir4_transposed.out.v`
+- Reference reports: `/home/linux/ieng6/students/949/s3goyal/lab3/run_dc_setup_reference/log/`
+- Also tried: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_proposed0/`, `.../dc_proposed1/`
+
+Optional mirror: `https://github.com/jxnlee/fir-filter-rtl` (same `dc_transposed/` tree in repo).

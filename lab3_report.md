@@ -77,10 +77,12 @@ CSA + prefix cut area/power vs ref but still missed 0.5 ns. Transposed form met 
 
 ---
 
-## Server / repo pointers
+## Pointers (ieng6 server)
 
-- Proposed SV: `src/fir4_transposed.sv` · `dc_transposed/rtl/fir4_transposed.sv`
-- Proposed reports: `dc_transposed/log/fir4_transposed_{timing,power,qor,area}.rpt`
-- Reference reports: `run_dc_setup_reference/log/fir4rca_u_*.rpt`
-- Gate netlists: `dc_transposed/fir4_transposed.out.v`, `run_dc_setup_reference/fir4rca_u.out.v`
-- Sim: `simulation/transcript`, `simulation/PASS_excerpt.txt`
+- Proposed SV: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_transposed/rtl/fir4_transposed.sv`
+- Proposed reports: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_transposed/log/`
+- Proposed netlist: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_transposed/fir4_transposed.out.v`
+- Reference reports: `/home/linux/ieng6/students/949/s3goyal/lab3/run_dc_setup_reference/log/`
+- Tried variants: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_proposed0/`, `.../dc_proposed1/`
+
+Optional GitHub mirror: https://github.com/jxnlee/fir-filter-rtl
