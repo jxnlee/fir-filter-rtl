@@ -1,0 +1,11 @@
+
+  Cell Internal Power  =   1.4105 mW   (83%)
+  Net Switching Power  = 288.5579 uW   (17%)
+                         ---------
+Total Dynamic Power    =   1.6991 mW  (100%)
+
+Cell Leakage Power     =  14.5316 uW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs

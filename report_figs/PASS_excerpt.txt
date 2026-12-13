@@ -1,0 +1,23 @@
+ModelSim results excerpt (from simulation/transcript)
+====================================================
+
+A) tb_fir4_proposed (compares Sklansky, Kogge-Stone, reference, transposed)
+---------------------------------------------------------------------------
+# Loading work.fir4_proposed
+# Loading work.fir4rca_u
+# Loading work.fir4_transposed
+# run -all
+# PASS: 5047 cycles checked, 0 mismatches
+
+
+B) project_tb2_u starter testbench with DUT = fir4_transposed
+------------------------------------------------------------
+# Loading work.fir4_transposed
+# a   s  s_b  diff
+# 3524    00000   00000   00000
+# 5e81    03524   03524   00000
+# d609    093a5   093a5   00000
+# 5663    169ae   169ae   00000
+# 7b0d    1c011   1c011   00000
+# ... (all remaining vectors also diff = 00000)
+# 7ae8    2b261   2b261   00000

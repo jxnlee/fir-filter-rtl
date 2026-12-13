@@ -1,109 +1,84 @@
-# ECE 260A Lab 3: 4-tap 16-bit unsigned averaging FIR filter
+# ECE260A - Lab 3
 
-**Team:** Sanskriti Goyal (200231795) · Jeffrey Lee (200218585)
+**Sanskriti Goyal (200231795) · Jeffrey Lee (200218585)**
 
-**Contributions:**
-- Sanskriti Goyal: Design Compiler setup on ieng6, CSA/prefix comparison runs, results table, report polish
-- Jeffrey Lee: Proposed RTL (CSA + prefix; transposed form), ModelSim simulation, DC runs that closed timing
-
-*(Only one partner submits this report to Canvas.)*
+**Contributions:** Sanskriti — DC comparison runs, results table, report figures. Jeffrey — transposed RTL, ModelSim, DC timing-closed run.
 
 ---
 
-## 1. Reference design (ripple carry)
+## Design 1) Ripple carry (reference) — `fir4rca_u.sv`
 
-The reference (`fir4rca_u`) adds `ar + br` and `cr + dr` with two 16-bit ripple-carry adders in parallel, then a final add of those partial sums. Cascaded carry chains make the flop-to-flop path long at a **0.5 ns** clock, so DC pushes low-Vt / high-drive cells and still reports negative slack.
+Provided starter. Input `a` goes through registers `ar, br, cr, dr`. Each cycle it adds the four taps with ripple-style / cascaded adds and registers the sum to `s`.
 
-## 2. Final proposed architecture: transposed-form FIR
+At **0.5 ns** DC (65 nm): slack **−180 ps** (violated). Area / power in the table below.
 
-**Submitted design:** `fir4_transposed` (`src/fir4_transposed.sv`).
+---
 
-Same function, ports, input register, and output register as the reference: each cycle
+## Design 2) CSA + prefix (tried, not final)
 
-\[
-s = x[n{-}1] + x[n{-}2] + x[n{-}3] + x[n{-}4].
-\]
+We also tried a CSA tree + Sklansky / Kogge-Stone final adder (`fir4_proposed`, `dc_proposed0` / `dc_proposed1`).
 
-**Idea.** Instead of summing four registered taps in one big combinational cloud, build partial sums **ahead of time** in registers so every register-to-register path is only a **two-operand** add:
+Both still had slack **−180 ps** at 0.5 ns (better area than ref, but did **not** meet timing). So we did not submit these as the final design.
 
-```
-  a → [ar] → [br]
-         │      │
-         └──+───┘
-            │
-           [U] = ar + br          (2 taps, w+1 bits)
-            │
-           [T] = ar + U           (3 taps, w+2 bits)
-            │
-           [s] = ar + T           (4 taps, w+2 bits)
-```
+---
 
-After reset, `br = U = T = 0`, matching an all-zero delay line, so the output sequence matches the reference cycle-for-cycle. Each `+` is behavioral so DesignWare can map a fast adder. Flop count is 85 vs 82 in the reference (extra bits in `U`/`T`).
+## Design 3) Transposed FIR (final proposed) — `fir4_transposed.sv`
 
-**Why this meets 0.5 ns.** The critical path is one 2-input add (~0.47 ns arrival) instead of a 4-operand tree / wide CPA after two CSA stages.
+Same ports / function as the reference. Partial sums are stored in registers so each path is only a **2-input** add:
 
-## 3. Architectures tried (not the final submission)
+- `U <= ar + br`
+- `T <= ar + U`
+- `s <= ar + T`
 
-| Design | Idea | DC @ 0.5 ns |
-|--------|------|-------------|
-| CSA + Sklansky (`dc_proposed0`) | CSA tree + prefix CPA | Slack **−180 ps**; area/power better than ref |
-| CSA + Kogge-Stone (`dc_proposed1`) | Same CSA, denser prefix | Slack **−180 ps**; even smaller than Sklansky |
-| CSA + behavioral final `+` | Let DW map the CPA | Still ~−180…−190 ps |
+After reset everything is 0, so the output matches the reference cycle-by-cycle.
 
-These improve PPA vs the reference but **do not close timing**. We keep them as exploration; the **transposed** form is the single proposed design.
+### Code ->
 
-## 4. Verification (ModelSim)
+![fir4_transposed.sv](report_figs/code_transposed.png)
 
-Transcript: `simulation/transcript` (pushed with simulation results).
+### Simulation (ModelSim)
 
-**1. Self-checking TB** (`tb/tb_fir4_proposed.sv`) — compares Sklansky, Kogge-Stone, reference, and **transposed** to a golden model every cycle:
+Starter TB `project_tb2_u` with DUT = transposed: `dif1` stays **0**. Self-check TB: **PASS: 5047 cycles, 0 mismatches**.
 
-```
-# PASS: 5047 cycles checked, 0 mismatches
-```
+![ModelSim waveform — transposed on starter TB](report_figs/modelsim_transposed_wave.png)
 
-(Appears twice in the transcript after `run -all` on `work.tb_fir4_proposed`.)
+![PASS transcript excerpt](report_figs/sim_pass.png)
 
-**2. Course starter TB** (`tb/project_tb2_u.sv`) with DUT = `fir4_transposed` — 25 random vectors; printed `diff` column all `00000` (matches golden `s_b`):
+### DC timing (0.5 ns) — MET
 
-```
-# a   s  s_b  diff
-# 3524    00000   00000   00000
-# 5e81    03524   03524   00000
-# ...
-# 7ae8    2b261   2b261   00000
-```
+![report_timing slack MET](report_figs/timing_met.png)
 
-**Bit-level model** (earlier CSA + prefix bring-up): 0 mismatches on 400,008 comparisons.
+### DC area
 
-## 5. Synthesis results (Design Compiler, 65 nm, 0.5 ns)
+![report_area](report_figs/area.png)
 
-Tool: DC Q-2019.12 · TSMC 65 nm · clock **0.5 ns**.
+---
 
-| Metric | Ripple carry (Reference) | Proposed (transposed) |
-|--------|--------------------------|------------------------|
-| Worst negative slack, setup (ps) | −180 | **0 (MET)** |
-| Total dynamic power | 1.8862 mW | 1.6991 mW (**−9.9%**) |
-| Leakage power | 28.8857 µW | 14.5316 µW (**−49.7%**) |
-| Area of combinational logic | 2103.84 | 1188.00 (**−43.5%**) |
-| # of combinational cells | 907 | 633 (**−30.2%**) |
-| Total area | 2745.00 | 1797.48 (**−34.5%**) |
+## Comparison table (Design Compiler, 65 nm, 0.5 ns)
 
-For context (same clock, both still violated): Sklansky total area 2209 / −180 ps; Kogge-Stone 1989 / −180 ps.
+| Metrics | Ripple Carry (Reference) | Proposed (transposed) |
+|---------|--------------------------|------------------------|
+| Worst negative slack (setup), ps | −180 | **0 (MET)** |
+| Total dynamic power | 1.8862 mW | 1.6991 mW |
+| Leakage power | 28.8857 µW | 14.5316 µW |
+| Area of combinational logic | 2103.84 | 1188.00 |
+| # of combinational cells | 907 | 633 |
+| Total area | 2745.00 | 1797.48 |
 
-**Server pointers (ieng6 / repo DC trees)**
-- Proposed RTL: `dc_transposed/rtl/fir4_transposed.sv` (also `src/fir4_transposed.sv`)
-- Proposed reports: `dc_transposed/log/fir4_transposed_{power,timing,qor,area}.rpt`
-- Reference: `run_dc_setup_reference/log/fir4rca_u_*.rpt`
-- Tried variants: `dc_proposed0/`, `dc_proposed1/`
+Tried but not final: CSA+Sklansky / CSA+KS also −180 ps (see `dc_proposed0`, `dc_proposed1`).
 
-## 6. Discussion
+---
 
-- **Timing closed** because each path is a single 2-input add, not a 4-tap combinational sum.
-- **PPA also improved** vs reference (area, cells, dynamic, leakage) while meeting slack.
-- **What did not work as expected:** CSA + prefix alone did not buy positive slack at 0.5 ns (DC already maps the reference’s final `+` aggressively). Restructuring the datapath (transposed / pipelined partial sums) was what met the clock.
-- **Future work:** Han-Carlson / buffered Sklansky on a non-transposed path; 4:2 compressors; quantify register overhead vs throughput.
+## What did not work / why we picked transposed
 
-## 7. Conclusion
+CSA + prefix cut area/power vs ref but still missed 0.5 ns. Transposed form met slack (**0.00**) and also improved area and power, so that is our single proposed design.
 
-We submit the **transposed-form** FIR as the final proposed design. It matches the reference I/O behavior, **meets 0.5 ns** (slack 0.00), and improves power and area versus the ripple-carry reference. CSA + Sklansky/KS were evaluated and documented but not selected because they still violated timing.
+---
+
+## Server / repo pointers
+
+- Proposed SV: `src/fir4_transposed.sv` · `dc_transposed/rtl/fir4_transposed.sv`
+- Proposed reports: `dc_transposed/log/fir4_transposed_{timing,power,qor,area}.rpt`
+- Reference reports: `run_dc_setup_reference/log/fir4rca_u_*.rpt`
+- Gate netlists: `dc_transposed/fir4_transposed.out.v`, `run_dc_setup_reference/fir4rca_u.out.v`
+- Sim: `simulation/transcript`, `simulation/PASS_excerpt.txt`
