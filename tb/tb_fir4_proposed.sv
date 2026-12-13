@@ -8,7 +8,7 @@ module tb_fir4_proposed;
   logic          clk   = 1'b0,
                  reset = 1'b1;
   logic [w-1:0]  a     = '0;
-  wire  [w+1:0]  s_sk, s_ks, s_ref;
+  wire  [w+1:0]  s_sk, s_ks, s_ref, s_tr;
   logic [w+1:0]  s_gold;
   logic [w-1:0]  ar, br, cr, dr;
   int            errors = 0, checks = 0;
@@ -16,6 +16,7 @@ module tb_fir4_proposed;
   fir4_proposed #(.w(w), .PREFIX(0)) dut_sk (.clk, .reset, .a, .s(s_sk));   // Sklansky
   fir4_proposed #(.w(w), .PREFIX(1)) dut_ks (.clk, .reset, .a, .s(s_ks));   // Kogge-Stone
   fir4rca_u     #(.w(w))             dut_rf (.clk, .reset, .a, .s(s_ref));  // reference
+  fir4_transposed #(.w(w))           dut_tr (.clk, .reset, .a, .s(s_tr));   // transposed form
 
   always #5ns clk = ~clk;
 
@@ -30,11 +31,11 @@ module tb_fir4_proposed;
   // check on the falling edge, after outputs have settled
   always @(negedge clk) if (!reset) begin
     checks++;
-    if (s_sk !== s_gold || s_ks !== s_gold || s_ref !== s_gold) begin
+    if (s_sk !== s_gold || s_ks !== s_gold || s_ref !== s_gold || s_tr !== s_gold) begin
       errors++;
       if (errors <= 10)
-        $display("MISMATCH t=%0t a=%h gold=%h sklansky=%h kogge=%h ref=%h",
-                 $time, a, s_gold, s_sk, s_ks, s_ref);
+        $display("MISMATCH t=%0t a=%h gold=%h sklansky=%h kogge=%h ref=%h transposed=%h",
+                 $time, a, s_gold, s_sk, s_ks, s_ref, s_tr);
     end
   end
 

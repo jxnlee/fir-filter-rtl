@@ -84,3 +84,89 @@ run -all
 #    Time: 50480 ns  Iteration: 1  Instance: /tb_fir4_proposed
 # 1
 # Break in Module tb_fir4_proposed at C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/tb_fir4_proposed.sv line 63
+# Compile of project_tb2_u.sv was successful.
+# Compile of fir4_proposed.sv was successful.
+# Compile of fir4rca_u.sv was successful.
+# Compile of tb_fir4_proposed.sv was successful.
+# 4 compiles, 0 failed with no errors.
+# Compile of project_tb2_u.sv was successful.
+# Compile of fir4_proposed.sv was successful.
+# Compile of fir4rca_u.sv was successful.
+# Compile of tb_fir4_proposed.sv was successful.
+# Compile of fir4_transposed.sv was successful.
+# 5 compiles, 0 failed with no errors.
+vsim -gui work.project_tb2_u
+# End time: 20:50:44 on Dec 12,2026, Elapsed time: 3:03:38
+# Errors: 0, Warnings: 6
+# vsim -gui work.project_tb2_u 
+# Start time: 20:50:44 on Dec 12,2026
+# Loading sv_std.std
+# Loading work.project_tb2_u
+# Loading work.fir4_transposed
+quit -sim
+# End time: 20:50:51 on Dec 12,2026, Elapsed time: 0:00:07
+# Errors: 0, Warnings: 1
+# Compile of project_tb2_u.sv was successful.
+# Compile of fir4_proposed.sv was successful.
+# Compile of fir4rca_u.sv was successful.
+# Compile of tb_fir4_proposed.sv was successful.
+# Compile of fir4_transposed.sv was successful.
+# 5 compiles, 0 failed with no errors.
+vsim -gui work.project_tb2_u
+# vsim -gui work.project_tb2_u 
+# Start time: 20:51:13 on Dec 12,2026
+# Loading sv_std.std
+# Loading work.project_tb2_u
+# Loading work.fir4_transposed
+add wave -position insertpoint sim:/project_tb2_u/#ALWAYS#41/*
+run -all
+# a   s  s_b  diff
+# 3524    00000   00000   00000
+# 5e81    03524   03524   00000
+# d609    093a5   093a5   00000
+# 5663    169ae   169ae   00000
+# 7b0d    1c011   1c011   00000
+# 998d    205fa   205fa   00000
+# 8465    24106   24106   00000
+# 5212    1ef62   1ef62   00000
+# e301    1eb11   1eb11   00000
+# cd0d    25305   25305   00000
+# f176    28685   28685   00000
+# cd3d    2f396   2f396   00000
+# 57ed    36ec1   36ec1   00000
+# f78c    2e3ad   2e3ad   00000
+# e9f9    30e2c   30e2c   00000
+# 24c6    306af   306af   00000
+# 84c5    25e38   25e38   00000
+# d2aa    28b10   28b10   00000
+# f7e5    2662e   2662e   00000
+# 7277    2741a   2741a   00000
+# d612    2c1cb   2c1cb   00000
+# db8f    31318   31318   00000
+# 69f2    31bfd   31bfd   00000
+# 96ce    28e0a   28e0a   00000
+# 7ae8    2b261   2b261   00000
+# ** Note: $stop    : C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/project_tb2_u.sv(38)
+#    Time: 310 ns  Iteration: 0  Instance: /project_tb2_u
+# Break in Module project_tb2_u at C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/project_tb2_u.sv line 38
+quit -sim
+# End time: 20:52:42 on Dec 12,2026, Elapsed time: 0:01:29
+# Errors: 0, Warnings: 2
+vsim -gui work.tb_fir4_proposed
+# vsim -gui work.tb_fir4_proposed 
+# Start time: 20:52:48 on Dec 12,2026
+# Loading sv_std.std
+# Loading work.tb_fir4_proposed
+# Loading work.fir4_proposed
+# Loading work.fir4rca_u
+# Loading work.fir4_transposed
+add wave -position insertpoint sim:/tb_fir4_proposed/*
+run -all
+# PASS: 5047 cycles checked, 0 mismatches
+# ** Note: $finish    : C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/tb_fir4_proposed.sv(64)
+#    Time: 50480 ns  Iteration: 1  Instance: /tb_fir4_proposed
+# 1
+# Break in Module tb_fir4_proposed at C:/Users/jeffl/ucsd/ece/fir-filter-rtl/tb/tb_fir4_proposed.sv line 64
+quit -sim
+# End time: 20:54:32 on Dec 12,2026, Elapsed time: 0:01:44
+# Errors: 0, Warnings: 1
