@@ -52,11 +52,29 @@ After reset, `br = U = T = 0`, matching an all-zero delay line, so the output se
 
 These improve PPA vs the reference but **do not close timing**. We keep them as exploration; the **transposed** form is the single proposed design.
 
-## 4. Verification
+## 4. Verification (ModelSim)
 
-**ModelSim** (`simulation/transcript`): `PASS: 5047 cycles checked, 0 mismatches` (proposed / filter TB).
+Transcript: `simulation/transcript` (pushed with simulation results).
 
-**Bit-level model** (CSA + prefix): 0 mismatches on 400,008 comparisons — used while developing the prefix variants.
+**1. Self-checking TB** (`tb/tb_fir4_proposed.sv`) — compares Sklansky, Kogge-Stone, reference, and **transposed** to a golden model every cycle:
+
+```
+# PASS: 5047 cycles checked, 0 mismatches
+```
+
+(Appears twice in the transcript after `run -all` on `work.tb_fir4_proposed`.)
+
+**2. Course starter TB** (`tb/project_tb2_u.sv`) with DUT = `fir4_transposed` — 25 random vectors; printed `diff` column all `00000` (matches golden `s_b`):
+
+```
+# a   s  s_b  diff
+# 3524    00000   00000   00000
+# 5e81    03524   03524   00000
+# ...
+# 7ae8    2b261   2b261   00000
+```
+
+**Bit-level model** (earlier CSA + prefix bring-up): 0 mismatches on 400,008 comparisons.
 
 ## 5. Synthesis results (Design Compiler, 65 nm, 0.5 ns)
 
