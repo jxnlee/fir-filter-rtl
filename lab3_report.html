@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>lab3_report_pdf</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="/dev/fd/12" />
+</head>
+<body>
+<h1 id="ece260a---lab-3">ECE260A - Lab 3</h1>
+<p><strong>Sanskriti Goyal (200231795) · Jeffrey Lee
+(200218585)</strong></p>
+<p><strong>Contributions:</strong> Sanskriti — DC comparison runs,
+results table, report figures. Jeffrey — transposed RTL, ModelSim, DC
+timing-closed run.</p>
+<hr />
+<h2 id="design-1-ripple-carry-reference-fir4rca_u.sv">Design 1) Ripple
+carry (reference) — <code>fir4rca_u.sv</code></h2>
+<p>Provided starter. Input <code>a</code> through
+<code>ar, br, cr, dr</code>; sum registered to <code>s</code>. At
+<strong>0.5 ns</strong> DC (65 nm): slack <strong>−180 ps</strong>.</p>
+<h2 id="design-2-csa-prefix-tried-not-final">Design 2) CSA + prefix
+(tried, not final)</h2>
+<p>CSA tree + Sklansky / Kogge-Stone (<code>dc_proposed0</code> /
+<code>dc_proposed1</code>): still <strong>−180 ps</strong> at 0.5 ns
+(better area than ref, did not meet timing). Not submitted as final.</p>
+<h2
+id="design-3-transposed-fir-final-proposed-fir4_transposed.sv">Design 3)
+Transposed FIR (final proposed) — <code>fir4_transposed.sv</code></h2>
+<p>Same ports/function as reference. Partial sums in registers so each
+path is a 2-input add: <code>U&lt;=ar+br</code>,
+<code>T&lt;=ar+U</code>, <code>s&lt;=ar+T</code>. Matches reference
+cycle-by-cycle after reset.</p>
+<h3 id="code--">Code -&gt;</h3>
+<figure>
+<img src="report_figs/pdf/code_transposed_editor.png" alt="code" />
+<figcaption aria-hidden="true">code</figcaption>
+</figure>
+<h3 id="simulation-modelsim">Simulation (ModelSim)</h3>
+<p>Starter TB + transposed: <code>diff</code> all 0. Self-check:
+<strong>PASS: 5047 cycles, 0 mismatches</strong>.</p>
+<figure>
+<img src="report_figs/pdf/modelsim_transposed_wave.png" alt="wave" />
+<figcaption aria-hidden="true">wave</figcaption>
+</figure>
+<figure>
+<img src="report_figs/pdf/starter_tb_transposed.png" alt="starter" />
+<figcaption aria-hidden="true">starter</figcaption>
+</figure>
+<figure>
+<img src="report_figs/pdf/sim_pass_modelsim.png" alt="pass" />
+<figcaption aria-hidden="true">pass</figcaption>
+</figure>
+<h3 id="dc-0.5-ns">DC @ 0.5 ns</h3>
+<p>Timing <strong>MET</strong> (slack 0.00). Full paths:
+<code>dc_transposed/log/fir4_transposed_timing.rpt</code> /
+<code>*_qor.rpt</code>.</p>
+<figure>
+<img src="report_figs/pdf/timing_met.png" alt="timing" />
+<figcaption aria-hidden="true">timing</figcaption>
+</figure>
+<figure>
+<img src="report_figs/pdf/area.png" alt="area" />
+<figcaption aria-hidden="true">area</figcaption>
+</figure>
+<h2 id="comparison-table-dc-65-nm-0.5-ns">Comparison table (DC, 65 nm,
+0.5 ns)</h2>
+<table>
+<thead>
+<tr>
+<th>Metrics</th>
+<th>Reference (RCA)</th>
+<th>Proposed (transposed)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Worst neg. slack (ps)</td>
+<td>−180</td>
+<td><strong>0 (MET)</strong></td>
+</tr>
+<tr>
+<td>Total dynamic power</td>
+<td>1.8862 mW</td>
+<td>1.6991 mW</td>
+</tr>
+<tr>
+<td>Leakage power</td>
+<td>28.8857 µW</td>
+<td>14.5316 µW</td>
+</tr>
+<tr>
+<td>Comb. area</td>
+<td>2103.84</td>
+<td>1188.00</td>
+</tr>
+<tr>
+<td># comb. cells</td>
+<td>907</td>
+<td>633</td>
+</tr>
+<tr>
+<td>Total area</td>
+<td>2745.00</td>
+<td>1797.48</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-transposed">Why transposed</h2>
+<p>CSA+prefix improved area/power but missed 0.5 ns. Transposed met
+slack and improved PPA → single proposed design.</p>
+<h2 id="pointers">Pointers</h2>
+<ul>
+<li>SV: <code>src/fir4_transposed.sv</code>,
+<code>dc_transposed/rtl/fir4_transposed.sv</code></li>
+<li>Reports:
+<code>dc_transposed/log/fir4_transposed_{timing,power,qor,area}.rpt</code></li>
+<li>Ref: <code>run_dc_setup_reference/log/fir4rca_u_*.rpt</code></li>
+<li>Netlists: <code>dc_transposed/fir4_transposed.out.v</code>,
+<code>run_dc_setup_reference/fir4rca_u.out.v</code></li>
+<li>Sim: <code>simulation/transcript</code></li>
+</ul>
+</body>
+</html>
