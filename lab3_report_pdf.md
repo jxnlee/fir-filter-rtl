@@ -42,23 +42,5 @@ Timing **MET** (slack 0.00). Full paths: `dc_transposed/log/fir4_transposed_timi
 
 ## Comparison table (DC, 65 nm, 0.5 ns)
 
-| Metrics | Reference (RCA) | Proposed (transposed) |
-|---------|-----------------|------------------------|
-| Worst neg. slack (ps) | −180 | **0 (MET)** |
-| Total dynamic power | 1.8862 mW | 1.6991 mW |
-| Leakage power | 28.8857 µW | 14.5316 µW |
-| Comb. area | 2103.84 | 1188.00 |
-| # comb. cells | 907 | 633 |
-| Total area | 2745.00 | 1797.48 |
+![Comparison table](report_figs/pdf/comparison_table.png)
 
-## Why transposed
-
-CSA+prefix improved area/power but missed 0.5 ns. Transposed met slack and improved PPA → single proposed design.
-
-## Pointers
-
-- SV: `src/fir4_transposed.sv`, `dc_transposed/rtl/fir4_transposed.sv`
-- Reports: `dc_transposed/log/fir4_transposed_{timing,power,qor,area}.rpt`
-- Ref: `run_dc_setup_reference/log/fir4rca_u_*.rpt`
-- Netlists: `dc_transposed/fir4_transposed.out.v`, `run_dc_setup_reference/fir4rca_u.out.v`
-- Sim: `simulation/transcript`
