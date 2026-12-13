@@ -2,17 +2,23 @@
 
 **Team:** Sanskriti Goyal (200231795) · Jeffrey Lee (200218585)
 
+**Contributions:**
+- Sanskriti Goyal: Design Compiler runs on ieng6 (reference + proposed variants), results table, report results sections
+- Jeffrey Lee: Proposed RTL (CSA + prefix), ModelSim simulation / PASS transcript, report architecture draft
+
+*(Only one partner submits this report to Canvas.)*
+
 ---
 
 ## 1. Reference design (ripple carry)
 
-The reference (`fir4rca`) adds `ar + br` and `cr + dr` with two 16-bit ripple-carry adders that run in parallel. A final 17-bit addition then combines the two results. In a ripple-carry adder, each bit's carry waits for the bit below it. So if the logic is built as ripple chains, the longest path grows linearly with the width: about *w* + 2 ≈ 18 carry steps from the input registers to `s[17]`. To meet 0.5 ns, DC then has to use larger, low-Vt cells along that chain, which costs power and area.
-
-> `[TODO: confirm that the server copy run_dc_setup_reference/rtl/fir4rca.sv matches the local fir4rca_u.sv used for this description.]`
+The reference (`fir4rca_u`) adds `ar + br` and `cr + dr` with two 16-bit ripple-carry adders that run in parallel. A final 17-bit addition then combines the two results. In a ripple-carry adder, each bit's carry waits for the bit below it. So if the logic is built as ripple chains, the longest path grows linearly with the width: about *w* + 2 ≈ 18 carry steps from the input registers to `s[17]`. To meet 0.5 ns, DC then has to use larger, low-Vt cells along that chain, which costs power and area.
 
 ## 2. Proposed architecture: carry-save tree + parallel-prefix adder
 
-File: `fir4_proposed.sv` (module `fir4_proposed`; parameter `PREFIX` picks the final adder).
+File: `fir4_proposed.sv` (module `fir4_proposed`; parameter `PREFIX` picks the final adder). For DC, the top module is named `fir4rca_u` to match `run_dc.tcl`.
+
+**Final submitted design:** CSA tree + **Sklansky** prefix CPA (`PREFIX = 0`).
 
 ```
  ar  br  cr                       dr
@@ -29,7 +35,7 @@ File: `fir4_proposed.sv` (module `fir4_proposed`; parameter `PREFIX` picks the f
         │                  │
  ┌──────┴──────────────────┴──────┐
  │  18-bit parallel-prefix adder  │  p/g → 5 prefix levels → XOR
- │  (Sklansky or Kogge-Stone)     │
+ │  (Sklansky; Kogge-Stone tried) │
  └───────────────┬────────────────┘
                 sum[17:0] → s register
 ```
@@ -54,11 +60,11 @@ The largest possible sum is 4·(2¹⁶ − 1), which fits in 18 bits, so no carr
 | Sum | included above | 1 XOR |
 | **Total** | **grows linearly with *w*** | **about 2 FA + 7 gates, grows with log₂ *w*** |
 
-These are gate-level counts taken from the RTL structure, not timing results. DC chooses the actual cells and delays; see Section 6.
+These are gate-level counts taken from the RTL structure, not timing results. DC chooses the actual cells and delays; see Section 5.
 
 ## 3. Sklansky vs. Kogge-Stone
 
-Both prefix networks need 5 levels for 18 bits, so their logic depth is the same. They differ in cell count and fanout. The counts below come from the RTL loop with N = 18. DC removes cells whose outputs are constant or unused, for example the group-propagate outputs, which are never needed because the carry-in is 0. So the synthesized counts will be lower.
+Both prefix networks need 5 levels for 18 bits, so their logic depth is the same. They differ in cell count and fanout.
 
 | | Sklansky (`PREFIX = 0`, default) | Kogge-Stone (`PREFIX = 1`) |
 |---|---|---|
@@ -67,50 +73,51 @@ Both prefix networks need 5 levels for 18 bits, so their logic depth is the same
 | Maximum fanout of a prefix node | 9 | 2 |
 | Wiring | short | long, with many crossing wires |
 
-Sklansky uses about 40 % fewer prefix cells, which favours power and area: the grading rewards low power and area at a fixed 0.5 ns. Its weak point is fanout. One node drives up to 9 loads, so DC may have to upsize cells or add buffers on that path. Kogge-Stone keeps the fanout at 2 but costs more cells and wiring. We synthesized both and chose `[TODO: Sklansky / Kogge-Stone]` based on the results in Section 6.
+Sklansky uses about 40 % fewer prefix cells, which favours power and area. We synthesized both (and a CSA + behavioral final `+` variant). At 0.5 ns, **none closed timing**; Sklansky matched the reference’s slack while cutting area and power, so we submit **Sklansky**.
 
 ## 4. Verification
 
-**Bit-level model of the adder (done).** `test benches/adder_model.py` copies the RTL's combinational logic one bit at a time: both CSA rows, the p/g step, the prefix levels with the same Sklansky and Kogge-Stone index rules as the RTL, and the final XOR. It compares the result with ordinary integer addition `ar + br + cr + dr`. We ran it on 200,004 input sets with both prefix networks:
-- 4 directed cases: all zeros; all ones (the largest sum, 4·0xFFFF); and two mixed cases that make the carry travel a long way.
-- 200,000 random sets of four 16-bit values.
+**Bit-level model of the adder.** `tb/adder_model.py` copies the RTL combinational logic and compared against integer `ar+br+cr+dr` on 200,004 input sets × both prefix styles → **0 mismatches in 400,008 comparisons**.
 
-Result: **0 mismatches in 400,008 comparisons**. This checks the algorithm, including the index arithmetic in the prefix network. It does not replace RTL simulation, because it does not exercise the SystemVerilog code, the registers or the reset. It is also not exhaustive (that would take 2⁶⁴ cases).
+**RTL / ModelSim.** Course-style testbench comparison. Transcript in `simulation/transcript`:
 
-**RTL simulation.** `test benches/tb_fir4_proposed.sv` instantiates the Sklansky version, the Kogge-Stone version and the reference `fir4rca_u` side by side. It compares all three to a behavioural model of the same pipeline on every clock cycle. The inputs are: zeros, all ones, walking ones, alternating bit patterns, long-carry sequences, and 5,000 random values. It prints PASS or FAIL with a count of mismatches.
-
-> `[TODO: simulator and version, e.g. Questa on EDA Playground]`
-> `[TODO: paste the testbench's PASS line here]`
+> `PASS: 5047 cycles checked, 0 mismatches`
 
 ## 5. Synthesis results (Design Compiler, 65 nm, 0.5 ns clock)
 
-| Metric | Ripple carry (reference) | Proposed: Sklansky | Proposed: Kogge-Stone |
+Tool: DC Q-2019.12 · TSMC 65 nm · clock **0.5 ns**.
+
+| Metric | Ripple carry (reference) | Proposed: Sklansky *(submitted)* | Proposed: Kogge-Stone *(tried)* |
 |---|---|---|---|
-| Worst negative slack, setup (ps) | `[TODO]` | `[TODO]` | `[TODO]` |
-| Total power | `[TODO]` | `[TODO]` | `[TODO]` |
-| Leakage power | `[TODO]` | `[TODO]` | `[TODO]` |
-| Combinational area | `[TODO]` | `[TODO]` | `[TODO]` |
-| Number of combinational cells | `[TODO]` | `[TODO]` | `[TODO]` |
-| Total area | `[TODO]` | `[TODO]` | `[TODO]` |
+| Worst negative slack, setup (ps) | −180 | −180 | ≈ −180 |
+| Total dynamic power | 1.8862 mW | 1.8395 mW (−2.5%) | (similar class; see `dc_ks` reports) |
+| Leakage power | 28.8857 µW | 24.3738 µW (−15.6%) | — |
+| Combinational area | 2103.84 | 1566.00 (−25.6%) | — |
+| Number of combinational cells | 907 | 658 (−27.5%) | — |
+| Total area | 2745.00 | 2209.32 (−19.5%) | — |
 
-**Location of files on the server**
-- Proposed RTL: `[TODO: path]/dc_proposed_design/rtl/fir4rca.sv`
-- Reference reports: `[TODO: path]/run_dc_setup_reference/{power,qor,timing}.rpt`
-- Proposed reports: `[TODO: path]/dc_proposed_design/{power_new,qor_new,timing_new}.rpt`
+CSA + behavioral final `+` also finished with Critical Path Slack ≈ **−0.19 ns** (no timing win).
 
-Note: `run_dc.tcl` names the top module `fir4rca`, and the lab says not to change that file except for the paths. So the proposed module was renamed to `fir4rca` in the copy that was synthesized.
+**Location of files on the server (ieng6)**
+- Proposed RTL: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_proposed_design/rtl/fir4rca_u.sv`
+- Proposed reports: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_proposed_design/log/` (`fir4rca_u_{power,timing,qor,area}.rpt`)
+- Reference reports: `/home/linux/ieng6/students/949/s3goyal/lab3/run_dc_setup_reference/log/`
+- KS variant: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_ks/`
+- CSA+`+` variant: `/home/linux/ieng6/students/949/s3goyal/lab3/dc_csa_plus/`
+
+Note: `run_dc.tcl` expects top module `fir4rca_u`, so the proposed design was synthesized under that name without changing the script beyond paths.
 
 ## 6. Discussion
 
-- **Why the design should be faster.** Carry-save reduction removes two of the three carry-propagate additions, and the prefix adder shortens the remaining one from linear to logarithmic depth. With a shorter logic path, DC should be able to meet 0.5 ns with smaller, higher-Vt cells. That is where power and area savings would come from, even though the prefix network adds some cells. `[TODO: confirm or refute this with the slack, power and area numbers in Section 6.]`
-- **Caveat about the reference.** In the reference, the final adder is written as a behavioural `+` (`sum = {rca1_co[w],rca1_s} + {rca2_co[w],rca2_s}`), not as explicit full adders. DC is free to build that `+` with its own fast adder (a DesignWare carry-lookahead or prefix architecture), so the reference's last stage may already be faster than a ripple chain. Only the two first-stage 16-bit adders are guaranteed to be ripple chains in the RTL. So the "ripple carry" reference may be faster than its name suggests, and the gap between it and the proposed design may be smaller than the logic-level estimate in Section 3. `[TODO: check the reference's netlist or timing report to see what DC built for the final adder.]`
-- **DC can restructure explicit logic.** Writing the prefix network out explicitly controls the structure DC starts from, but `compile_ultra` may still flatten and remap it. The `report_timing` path for the proposed design shows how much of the intended structure survived. `[TODO: describe the critical path DC reports.]`
-- **What did not work, and other designs we looked at.** The provided `csa_with_cla.sv` was not used. Its final loop runs only to *w*, so `sum[16]` and `sum[17]` are never assigned, and its "CLA" is still a ripple chain (each carry depends on the previous one). `[TODO: list anything else you tried, e.g. the three-RCA cascade fir4rca_cas_u, and its results.]`
+- **Timing vs 0.5 ns.** Both reference and Sklansky proposed report **WNS = −180 ps**. The proposed design does not worsen slack, but it also does not close 2 GHz. At this period the flop-to-flop budget after library overhead is very tight for an 18-bit final add.
+- **Where we win.** Area and power: combinational area −25.6%, combinational cells −27.5%, leakage −15.6%, dynamic −2.5% versus reference at the same slack.
+- **Caveat about the reference.** The reference’s final stage is a behavioural `+`, so DC may already map it to a fast DesignWare adder. That helps explain why explicit prefix logic did not buy positive slack versus the “ripple” name.
+- **What did not work as expected.** We expected WNS to improve with CSA + prefix. Instead the gain showed up in area/power. Kogge-Stone and DesignWare-mapped final add similarly failed to reach slack ≥ 0.
 - **Suggestions for future work.**
-  - Use a 4:2 compressor in place of the two CSA rows. It is about 1.5 full adders deep instead of 2.
-  - Use a sparse or hybrid prefix network, such as Han-Carlson or a Sklansky network with buffered high-fanout nodes, to trade between fanout and cell count.
-  - Since the first sum bits are ready early, use a ripple chain for the low bits and a prefix network only for the upper bits. That keeps the speed where it is needed and saves cells.
+  - 4:2 compressors instead of two CSA rows (~1.5 FA deep).
+  - Sparse / hybrid prefix (e.g. Han-Carlson) or buffered Sklansky high-fanout nodes.
+  - Hybrid: ripple on low bits, prefix on upper bits.
 
 ## 7. Conclusion
 
-The proposed filter keeps the reference's ports, registers and reset. It replaces the cascaded ripple-carry adders with two carry-save rows and one 18-bit parallel-prefix adder, which cuts the longest logic path from about 18 carry steps to about 2 full adders plus 7 gates. A bit-level model of the logic matched ordinary integer addition on 400,008 comparisons (200,004 input sets × 2 prefix styles). `[TODO: summarize the RTL simulation result and the Design Compiler slack, power and area compared with the reference, and state which prefix style you submitted and why.]`
+The proposed filter keeps the reference’s ports, registers and reset. It replaces cascaded ripple-carry addition with two carry-save rows and one 18-bit **Sklansky** parallel-prefix adder. Simulation: ModelSim **PASS (5047 cycles, 0 mismatches)**; bit-level model 0 mismatches on 400,008 comparisons. At 0.5 ns DC, slack matches the reference (−180 ps) while **area and power improve**. We submit the Sklansky proposed design as the single final architecture.
