@@ -16,7 +16,8 @@ module project_tb2_u;
 
 // device under test goes here
 // choose "tree," "cascade," "CSA," or other topology
-  fir4rca_u #(.w(w)) f1(.*);
+//  fir4rca_u #(.w(w)) f1(.*);
+  fir4_proposed #(.w(w)) f1(.*);
 //  fir4c_fig11_42 #(.w(w)) f1(.*);
 
   always begin			           	  // tick ... tock 
