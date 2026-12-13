@@ -1,6 +1,6 @@
 #@ # 
 #@ # Running dc_shell Version Q-2019.12-SP5-3 for linux64 -- Dec 04, 2020
-#@ # Date:   Sat Dec 12 19:27:50 2026
+#@ # Date:   Sat Dec 12 20:30:28 2026
 #@ # Run by: jsl019@ieng6-ece-02.ucsd.edu
 #@ 
 
@@ -6733,4 +6733,5 @@ source -echo -verbose /home/linux/ieng6/ECE260A_FA26_001/jsl019/fir-filter-rtl/r
 #@ echo "run_dc.tcl completed successfully"
 #@ # -- End source /home/linux/ieng6/ECE260A_FA26_001/jsl019/fir-filter-rtl/run_dc_setup_reference/run_dc.tcl
 
+report_resources > log/resources.rpt
 exit

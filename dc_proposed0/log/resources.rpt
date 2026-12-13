@@ -1,0 +1,247 @@
+ 
+****************************************
+Report : resources
+Design : fir4_proposed
+Version: Q-2019.12-SP5-3
+Date   : Sat Dec 12 20:35:35 2026
+****************************************
+
+
+Resource Report for this hierarchy in file ./rtl/fir4_proposed.sv
+=============================================================================
+| Cell           | Module         | Parameters | Contained Operations       |
+=============================================================================
+| add_x_1        | DW01_add       | width=2    | add_39_3 (fir4_proposed.sv:39) |
+| add_x_7        | DW01_add       | width=2    | add_35_2 (fir4_proposed.sv:35) |
+             |                |            | add_35_3 (fir4_proposed.sv:35) |
+| add_x_8        | DW01_add       | width=2    | add_35_2 (fir4_proposed.sv:35) |
+             |                |            | add_35_3 (fir4_proposed.sv:35) |
+| add_x_9        | DW01_add       | width=2    | add_35_2_I2 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I2 (fir4_proposed.sv:35) |
+| add_x_10       | DW01_add       | width=2    | add_35_2_I2 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I2 (fir4_proposed.sv:35) |
+| add_x_11       | DW01_add       | width=2    | add_35_2_I3 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I3 (fir4_proposed.sv:35) |
+| add_x_12       | DW01_add       | width=2    | add_35_2_I3 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I3 (fir4_proposed.sv:35) |
+| add_x_13       | DW01_add       | width=2    | add_35_2_I4 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I4 (fir4_proposed.sv:35) |
+| add_x_14       | DW01_add       | width=2    | add_35_2_I4 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I4 (fir4_proposed.sv:35) |
+| add_x_15       | DW01_add       | width=2    | add_35_2_I5 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I5 (fir4_proposed.sv:35) |
+| add_x_16       | DW01_add       | width=2    | add_35_2_I5 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I5 (fir4_proposed.sv:35) |
+| add_x_17       | DW01_add       | width=2    | add_35_2_I6 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I6 (fir4_proposed.sv:35) |
+| add_x_18       | DW01_add       | width=2    | add_35_2_I6 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I6 (fir4_proposed.sv:35) |
+| add_x_19       | DW01_add       | width=2    | add_35_2_I7 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I7 (fir4_proposed.sv:35) |
+| add_x_20       | DW01_add       | width=2    | add_35_2_I7 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I7 (fir4_proposed.sv:35) |
+| add_x_21       | DW01_add       | width=2    | add_35_2_I8 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I8 (fir4_proposed.sv:35) |
+| add_x_22       | DW01_add       | width=2    | add_35_2_I8 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I8 (fir4_proposed.sv:35) |
+| add_x_23       | DW01_add       | width=2    | add_35_2_I9 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I9 (fir4_proposed.sv:35) |
+| add_x_24       | DW01_add       | width=2    | add_35_2_I9 (fir4_proposed.sv:35) |
+          |                |            | add_35_3_I9 (fir4_proposed.sv:35) |
+| add_x_25       | DW01_add       | width=2    | add_35_2_I10 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I10 (fir4_proposed.sv:35) |
+| add_x_26       | DW01_add       | width=2    | add_35_2_I10 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I10 (fir4_proposed.sv:35) |
+| add_x_27       | DW01_add       | width=2    | add_35_2_I11 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I11 (fir4_proposed.sv:35) |
+| add_x_28       | DW01_add       | width=2    | add_35_2_I11 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I11 (fir4_proposed.sv:35) |
+| add_x_29       | DW01_add       | width=2    | add_35_2_I12 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I12 (fir4_proposed.sv:35) |
+| add_x_30       | DW01_add       | width=2    | add_35_2_I12 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I12 (fir4_proposed.sv:35) |
+| add_x_31       | DW01_add       | width=2    | add_35_2_I13 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I13 (fir4_proposed.sv:35) |
+| add_x_32       | DW01_add       | width=2    | add_35_2_I13 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I13 (fir4_proposed.sv:35) |
+| add_x_33       | DW01_add       | width=2    | add_35_2_I14 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I14 (fir4_proposed.sv:35) |
+| add_x_34       | DW01_add       | width=2    | add_35_2_I14 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I14 (fir4_proposed.sv:35) |
+| add_x_35       | DW01_add       | width=2    | add_35_2_I15 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I15 (fir4_proposed.sv:35) |
+| add_x_36       | DW01_add       | width=2    | add_35_2_I15 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I15 (fir4_proposed.sv:35) |
+| add_x_37       | DW01_add       | width=2    | add_35_2_I16 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I16 (fir4_proposed.sv:35) |
+| add_x_38       | DW01_add       | width=2    | add_35_2_I16 (fir4_proposed.sv:35) |
+         |                |            | add_35_3_I16 (fir4_proposed.sv:35) |
+| add_x_39       | DW01_add       | width=2    | add_39_2_I2 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I2 (fir4_proposed.sv:39) |
+| add_x_40       | DW01_add       | width=2    | add_39_2_I2 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I2 (fir4_proposed.sv:39) |
+| add_x_41       | DW01_add       | width=2    | add_39_2_I3 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I3 (fir4_proposed.sv:39) |
+| add_x_42       | DW01_add       | width=2    | add_39_2_I3 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I3 (fir4_proposed.sv:39) |
+| add_x_43       | DW01_add       | width=2    | add_39_2_I4 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I4 (fir4_proposed.sv:39) |
+| add_x_44       | DW01_add       | width=2    | add_39_2_I4 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I4 (fir4_proposed.sv:39) |
+| add_x_45       | DW01_add       | width=2    | add_39_2_I5 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I5 (fir4_proposed.sv:39) |
+| add_x_46       | DW01_add       | width=2    | add_39_2_I5 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I5 (fir4_proposed.sv:39) |
+| add_x_47       | DW01_add       | width=2    | add_39_2_I6 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I6 (fir4_proposed.sv:39) |
+| add_x_48       | DW01_add       | width=2    | add_39_2_I6 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I6 (fir4_proposed.sv:39) |
+| add_x_49       | DW01_add       | width=2    | add_39_2_I7 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I7 (fir4_proposed.sv:39) |
+| add_x_50       | DW01_add       | width=2    | add_39_2_I7 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I7 (fir4_proposed.sv:39) |
+| add_x_51       | DW01_add       | width=2    | add_39_2_I8 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I8 (fir4_proposed.sv:39) |
+| add_x_52       | DW01_add       | width=2    | add_39_2_I8 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I8 (fir4_proposed.sv:39) |
+| add_x_53       | DW01_add       | width=2    | add_39_2_I9 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I9 (fir4_proposed.sv:39) |
+| add_x_54       | DW01_add       | width=2    | add_39_2_I9 (fir4_proposed.sv:39) |
+          |                |            | add_39_3_I9 (fir4_proposed.sv:39) |
+| add_x_55       | DW01_add       | width=2    | add_39_2_I10 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I10 (fir4_proposed.sv:39) |
+| add_x_56       | DW01_add       | width=2    | add_39_2_I10 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I10 (fir4_proposed.sv:39) |
+| add_x_57       | DW01_add       | width=2    | add_39_2_I11 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I11 (fir4_proposed.sv:39) |
+| add_x_58       | DW01_add       | width=2    | add_39_2_I11 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I11 (fir4_proposed.sv:39) |
+| add_x_59       | DW01_add       | width=2    | add_39_2_I12 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I12 (fir4_proposed.sv:39) |
+| add_x_60       | DW01_add       | width=2    | add_39_2_I12 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I12 (fir4_proposed.sv:39) |
+| add_x_61       | DW01_add       | width=2    | add_39_2_I13 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I13 (fir4_proposed.sv:39) |
+| add_x_62       | DW01_add       | width=2    | add_39_2_I13 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I13 (fir4_proposed.sv:39) |
+| add_x_63       | DW01_add       | width=2    | add_39_2_I14 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I14 (fir4_proposed.sv:39) |
+| add_x_64       | DW01_add       | width=2    | add_39_2_I14 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I14 (fir4_proposed.sv:39) |
+| add_x_65       | DW01_add       | width=2    | add_39_2_I15 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I15 (fir4_proposed.sv:39) |
+| add_x_66       | DW01_add       | width=2    | add_39_2_I15 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I15 (fir4_proposed.sv:39) |
+| add_x_67       | DW01_add       | width=2    | add_39_2_I16 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I16 (fir4_proposed.sv:39) |
+| add_x_68       | DW01_add       | width=2    | add_39_2_I16 (fir4_proposed.sv:39) |
+         |                |            | add_39_3_I16 (fir4_proposed.sv:39) |
+=============================================================================
+
+
+Datapath Extraction Report
+
+Information: Operator associated with resources 'add_39_3 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2 (fir4_proposed.sv:35) add_35_3 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I2 (fir4_proposed.sv:39) add_39_3_I2 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I2 (fir4_proposed.sv:35) add_35_3_I2 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I3 (fir4_proposed.sv:39) add_39_3_I3 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I3 (fir4_proposed.sv:35) add_35_3_I3 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I4 (fir4_proposed.sv:39) add_39_3_I4 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I4 (fir4_proposed.sv:35) add_35_3_I4 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I5 (fir4_proposed.sv:39) add_39_3_I5 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I5 (fir4_proposed.sv:35) add_35_3_I5 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I6 (fir4_proposed.sv:39) add_39_3_I6 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I6 (fir4_proposed.sv:35) add_35_3_I6 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I7 (fir4_proposed.sv:39) add_39_3_I7 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I7 (fir4_proposed.sv:35) add_35_3_I7 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I8 (fir4_proposed.sv:39) add_39_3_I8 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I8 (fir4_proposed.sv:35) add_35_3_I8 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I9 (fir4_proposed.sv:39) add_39_3_I9 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I9 (fir4_proposed.sv:35) add_35_3_I9 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I10 (fir4_proposed.sv:39) add_39_3_I10 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I10 (fir4_proposed.sv:35) add_35_3_I10 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I11 (fir4_proposed.sv:39) add_39_3_I11 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I11 (fir4_proposed.sv:35) add_35_3_I11 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I12 (fir4_proposed.sv:39) add_39_3_I12 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I12 (fir4_proposed.sv:35) add_35_3_I12 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I13 (fir4_proposed.sv:39) add_39_3_I13 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I13 (fir4_proposed.sv:35) add_35_3_I13 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I14 (fir4_proposed.sv:39) add_39_3_I14 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I14 (fir4_proposed.sv:35) add_35_3_I14 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I15 (fir4_proposed.sv:39) add_39_3_I15 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I15 (fir4_proposed.sv:35) add_35_3_I15 (fir4_proposed.sv:35)'.  (HDL-120)
+
+Information: Operator associated with resources 'add_39_2_I16 (fir4_proposed.sv:39) add_39_3_I16 (fir4_proposed.sv:39)' in design 'fir4_proposed' breaks the datapath extraction because there is leakage due to truncation on the fanout of its driver 'add_35_2_I16 (fir4_proposed.sv:35) add_35_3_I16 (fir4_proposed.sv:35)'.  (HDL-120)
+
+
+Implementation Report
+===============================================================================
+|                    |                  | Current            | Set            |
+| Cell               | Module           | Implementation     | Implementation |
+===============================================================================
+| add_x_1            | DW01_add         | apparch (area)     |                |
+| add_x_7            | DW01_add         | apparch (area)     |                |
+| add_x_8            | DW01_add         | apparch (area)     |                |
+| add_x_9            | DW01_add         | apparch (area)     |                |
+| add_x_10           | DW01_add         | apparch (area)     |                |
+| add_x_11           | DW01_add         | apparch (area)     |                |
+| add_x_12           | DW01_add         | apparch (area)     |                |
+| add_x_13           | DW01_add         | apparch (area)     |                |
+| add_x_14           | DW01_add         | apparch (area)     |                |
+| add_x_15           | DW01_add         | apparch (area)     |                |
+| add_x_16           | DW01_add         | apparch (area)     |                |
+| add_x_17           | DW01_add         | apparch (area)     |                |
+| add_x_18           | DW01_add         | apparch (area)     |                |
+| add_x_19           | DW01_add         | apparch (area)     |                |
+| add_x_20           | DW01_add         | apparch (area)     |                |
+| add_x_21           | DW01_add         | apparch (area)     |                |
+| add_x_22           | DW01_add         | apparch (area)     |                |
+| add_x_23           | DW01_add         | apparch (area)     |                |
+| add_x_24           | DW01_add         | apparch (area)     |                |
+| add_x_25           | DW01_add         | apparch (area)     |                |
+| add_x_26           | DW01_add         | apparch (area)     |                |
+| add_x_27           | DW01_add         | apparch (area)     |                |
+| add_x_28           | DW01_add         | apparch (area)     |                |
+| add_x_29           | DW01_add         | apparch (area)     |                |
+| add_x_30           | DW01_add         | apparch (area)     |                |
+| add_x_31           | DW01_add         | apparch (area)     |                |
+| add_x_32           | DW01_add         | apparch (area)     |                |
+| add_x_33           | DW01_add         | apparch (area)     |                |
+| add_x_34           | DW01_add         | apparch (area)     |                |
+| add_x_35           | DW01_add         | apparch (area)     |                |
+| add_x_36           | DW01_add         | apparch (area)     |                |
+| add_x_37           | DW01_add         | apparch (area)     |                |
+| add_x_38           | DW01_add         | apparch (area)     |                |
+| add_x_39           | DW01_add         | apparch (area)     |                |
+| add_x_40           | DW01_add         | apparch (area)     |                |
+| add_x_41           | DW01_add         | apparch (area)     |                |
+| add_x_42           | DW01_add         | apparch (area)     |                |
+| add_x_43           | DW01_add         | apparch (area)     |                |
+| add_x_44           | DW01_add         | apparch (area)     |                |
+| add_x_45           | DW01_add         | apparch (area)     |                |
+| add_x_46           | DW01_add         | apparch (area)     |                |
+| add_x_47           | DW01_add         | apparch (area)     |                |
+| add_x_48           | DW01_add         | apparch (area)     |                |
+| add_x_49           | DW01_add         | apparch (area)     |                |
+| add_x_50           | DW01_add         | apparch (area)     |                |
+| add_x_51           | DW01_add         | apparch (area)     |                |
+| add_x_52           | DW01_add         | apparch (area)     |                |
+| add_x_53           | DW01_add         | apparch (area)     |                |
+| add_x_54           | DW01_add         | apparch (area)     |                |
+| add_x_55           | DW01_add         | apparch (area)     |                |
+| add_x_56           | DW01_add         | apparch (area)     |                |
+| add_x_57           | DW01_add         | apparch (area)     |                |
+| add_x_58           | DW01_add         | apparch (area)     |                |
+| add_x_59           | DW01_add         | apparch (area)     |                |
+| add_x_60           | DW01_add         | apparch (area)     |                |
+| add_x_61           | DW01_add         | apparch (area)     |                |
+| add_x_62           | DW01_add         | apparch (area)     |                |
+| add_x_63           | DW01_add         | apparch (area)     |                |
+| add_x_64           | DW01_add         | apparch (area)     |                |
+| add_x_65           | DW01_add         | apparch (area)     |                |
+| add_x_66           | DW01_add         | apparch (area)     |                |
+| add_x_67           | DW01_add         | apparch (area)     |                |
+| add_x_68           | DW01_add         | apparch (area)     |                |
+===============================================================================
+
+1

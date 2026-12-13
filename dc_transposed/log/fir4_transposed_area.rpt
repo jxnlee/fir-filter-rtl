@@ -1,0 +1,31 @@
+ 
+****************************************
+Report : area
+Design : fir4_transposed
+Version: Q-2019.12-SP5-3
+Date   : Sat Dec 12 20:28:56 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    tcbn65gpluswc (File: /home/linux/ieng6/ECE260A_FA26_001/public/lab3_setup/libraries/db/tcbn65gpluswc.db)
+
+Number of ports:                           36
+Number of nets:                           738
+Number of cells:                          718
+Number of combinational cells:            633
+Number of sequential cells:                85
+Number of macros/black boxes:               0
+Number of buf/inv:                        145
+Number of references:                      59
+
+Combinational area:               1188.000023
+Buf/Inv area:                      163.440006
+Noncombinational area:             609.480003
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  1797.480027
+Total area:                 undefined
+1
